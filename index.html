@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Manual Interactivo - Espacios Vectoriales</title>
+
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+
+body{
+font-family:"Segoe UI",sans-serif;
+margin:0;
+background:#eef2f7;
+color:#2c3e50;
+}
+
+header{
+background:linear-gradient(135deg,#4b6cb7,#182848);
+color:white;
+padding:30px;
+text-align:center;
+}
+
+nav{
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+padding:10px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+nav button{
+margin:5px;
+padding:10px 16px;
+border:none;
+background:#e8edf5;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+nav button:hover{
+background:#d6e2f5;
+}
+
+section{
+display:none;
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-bottom:25px;
+}
+
+input{
+padding:7px;
+margin:4px;
+}
+
+.result{
+font-weight:bold;
+margin-top:10px;
+}
+
+.graph{
+width:700px;
+height:450px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Manual Interactivo de Espacios Vectoriales</h1>
+<p>Álgebra Lineal</p>
+
+</header>
+
+<nav>
+
+<button onclick="show('intro')">Introducción</button>
+<button onclick="show('m1')">Vectores</button>
+<button onclick="show('m2')">Combinaciones</button>
+<button onclick="show('m3')">Interpretación</button>
+<button onclick="show('m4')">Espacio Rⁿ</button>
+<button onclick="show('m5')">Subespacios</button>
+
+</nav>
+
+<!-- INTRO -->
+
+<section id="intro" class="active">
+
+<div class="card">
+
+<h2>Introducción</h2>
+
+<p>
+Los espacios vectoriales son estructuras matemáticas fundamentales en el álgebra lineal.
+Permiten estudiar vectores, sus propiedades y las operaciones que se pueden realizar entre ellos.
+</p>
+
+<p>
+Este manual interactivo facilita la comprensión mediante explicaciones teóricas
+acompañadas de representaciones gráficas e interactivas.
+</p>
+
+</div>
+
+</section>
+
+<!-- MODULO 1 -->
+
+<section id="m1">
+
+<div class="card">
+
+<h2>Módulo 1: Vectores en R² y R³</h2>
+
+<p>
+Un vector es una entidad matemática que tiene magnitud y dirección.
+</p>
+
+<p>
+En el plano R² se representa como (x,y) y en el espacio tridimensional R³
+como (x,y,z).
+</p>
+
+<p>
+La magnitud de un vector representa su longitud mientras que su dirección
+indica hacia dónde apunta.
+</p>
+
+<p>
+Dos vectores son ortogonales cuando forman un ángulo de 90°.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Vector en R²</h3>
+
+<input id="x1" placeholder="x">
+<input id="y1" placeholder="y">
+
+<button onclick="vector2D()">Graficar vector</button>
+
+<div id="grafica2D" class="graph"></div>
+
+<div id="mag" class="result"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Vector en R³</h3>
+
+<input id="x3" placeholder="x">
+<input id="y3" placeholder="y">
+<input id="z3" placeholder="z">
+
+<button onclick="vector3D()">Graficar vector</button>
+
+<div id="grafica3D" class="graph"></div>
+
+</div>
+
+</section>
+
+<!-- MODULO 2 -->
+
+<section id="m2">
+
+<div class="card">
+
+<h2>Módulo 2: Combinaciones Lineales</h2>
+
+<p>
+Una combinación lineal se obtiene cuando multiplicamos vectores
+por números llamados escalares y luego sumamos los resultados.
+</p>
+
+<p>
+Un conjunto de vectores es linealmente dependiente si uno de ellos
+puede escribirse como combinación de los otros.
+</p>
+
+</div>
+
+<div class="card">
+
+<label>a</label>
+<input type="range" id="a" min="-5" max="5" value="1" oninput="comb()">
+
+<label>b</label>
+<input type="range" id="b" min="-5" max="5" value="1" oninput="comb()">
+
+<div id="graficaComb" class="graph"></div>
+
+<div id="combRes" class="result"></div>
+
+</div>
+
+</section>
+
+<!-- MODULO 3 -->
+
+<section id="m3">
+
+<div class="card">
+
+<h2>Módulo 3: Interpretación Geométrica</h2>
+
+<p>
+Las operaciones del álgebra lineal tienen interpretaciones geométricas.
+La suma de vectores representa desplazamientos en el plano
+y la multiplicación por un escalar cambia su longitud.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Suma de vectores</h3>
+
+<input id="vx1" placeholder="x1">
+<input id="vy1" placeholder="y1">
+
+<input id="vx2" placeholder="x2">
+<input id="vy2" placeholder="y2">
+
+<button onclick="suma()">Calcular suma</button>
+
+<div id="graficaSuma" class="graph"></div>
+
+<div id="sumaRes" class="result"></div>
+
+</div>
+
+<div class="card">
+
+<h3>Operaciones vectoriales (Suma y Resta)</h3>
+
+<input id="vectorOperacion"
+placeholder="Ej: (1,3) + (4,2) - (2,1)">
+
+<button onclick="resolverOperacion()">Resolver</button>
+
+<div id="graficaOperacion" class="graph"></div>
+
+<div id="opRes" class="result"></div>
+
+</div>
+
+</section>
+
+<!-- MODULO 4 -->
+
+<section id="m4">
+
+<div class="card">
+
+<h2>Módulo 4: Espacio Vectorial Rⁿ</h2>
+
+<p>
+Un espacio vectorial es un conjunto de vectores donde se definen
+las operaciones de suma y multiplicación por escalares.
+</p>
+
+<p>
+El espacio Rⁿ contiene vectores con n componentes.
+</p>
+
+</div>
+
+<div class="card">
+
+<input id="vectorRn" placeholder="Ej: 2,4,5">
+
+<button onclick="dimension()">Calcular dimensión</button>
+
+<div id="dimRes" class="result"></div>
+
+<div id="graficaRn" class="graph"></div>
+
+</div>
+
+</section>
+
+<!-- MODULO 5 -->
+
+<section id="m5">
+
+<div class="card">
+
+<h2>Módulo 5: Espacios Vectoriales Generales</h2>
+
+<p>
+Un subespacio vectorial es un subconjunto de un espacio vectorial
+que también cumple las propiedades de espacio vectorial.
+</p>
+
+<p>
+La base de un espacio vectorial es un conjunto de vectores
+linealmente independientes que generan todo el espacio.
+</p>
+
+<p>
+La dimensión es el número de vectores en la base.
+</p>
+
+</div>
+
+<div class="card">
+
+<input id="baseInput" placeholder="Ej: (1,0);(0,1);(1,1)">
+
+<button onclick="base()">Analizar conjunto</button>
+
+<div id="baseRes" class="result"></div>
+
+</div>
+
+</section>
+
+<script>
+
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
+document.getElementById(id).classList.add("active")
+}
+
+/* configuracion plano cartesiano */
+
+function layout2D(){
+
+return{
+
+xaxis:{range:[-10,10],gridcolor:"#ccc"},
+yaxis:{range:[-10,10],gridcolor:"#ccc"},
+dragmode:"pan"
+
+}
+
+}
+
+/* vector 2D */
+
+function vector2D(){
+
+let x=Number(x1.value)
+let y=Number(y1.value)
+
+let mag=Math.sqrt(x*x+y*y)
+
+let vector={x:[0,x],y:[0,y],mode:"lines+markers"}
+
+Plotly.newPlot("grafica2D",[vector],layout2D())
+
+mag.innerText="Magnitud: "+mag.toFixed(2)
+
+}
+
+/* vector 3D */
+
+function vector3D(){
+
+let x=Number(x3.value)
+let y=Number(y3.value)
+let z=Number(z3.value)
+
+let vector={
+type:"scatter3d",
+mode:"lines+markers",
+x:[0,x],
+y:[0,y],
+z:[0,z]
+}
+
+Plotly.newPlot("grafica3D",[vector],{
+scene:{
+xaxis:{range:[-10,10]},
+yaxis:{range:[-10,10]},
+zaxis:{range:[-10,10]}
+}
+})
+
+}
+
+/* combinaciones */
+
+function comb(){
+
+let a=Number(document.getElementById("a").value)
+let b=Number(document.getElementById("b").value)
+
+let v1={x:2,y:1}
+let v2={x:-1,y:3}
+
+let rx=a*v1.x+b*v2.x
+let ry=a*v1.y+b*v2.y
+
+let data=[
+
+{x:[0,v1.x],y:[0,v1.y],mode:"lines",name:"v1"},
+{x:[0,v2.x],y:[0,v2.y],mode:"lines",name:"v2"},
+{x:[0,rx],y:[0,ry],mode:"lines",name:"Resultado"}
+
+]
+
+Plotly.newPlot("graficaComb",data,layout2D())
+
+combRes.innerText="Resultado: ("+rx+","+ry+")"
+
+}
+
+comb()
+
+/* suma */
+
+function suma(){
+
+let x1=Number(vx1.value)
+let y1=Number(vy1.value)
+
+let x2=Number(vx2.value)
+let y2=Number(vy2.value)
+
+let sx=x1+x2
+let sy=y1+y2
+
+let data=[
+
+{x:[0,x1],y:[0,y1],mode:"lines",name:"v1"},
+{x:[0,x2],y:[0,y2],mode:"lines",name:"v2"},
+{x:[0,sx],y:[0,sy],mode:"lines",name:"Suma"}
+
+]
+
+Plotly.newPlot("graficaSuma",data,layout2D())
+
+sumaRes.innerText="Vector suma: ("+sx+","+sy+")"
+
+}
+
+/* resolver operaciones */
+
+function resolverOperacion(){
+
+let expr=document.getElementById("vectorOperacion").value
+
+let vectores=expr.match(/\([^\)]+\)/g)
+
+if(!vectores){
+opRes.innerText="Expresión inválida"
+return
+}
+
+let resultado=[]
+
+vectores.forEach((v,i)=>{
+
+let nums=v.replace(/[()]/g,"").split(",").map(Number)
+
+if(i===0){
+
+resultado=nums
+
+}else{
+
+let signo=expr[expr.indexOf(v)-2]
+
+if(signo=="-"){
+resultado=resultado.map((n,j)=>n-nums[j])
+}else{
+resultado=resultado.map((n,j)=>n+nums[j])
+}
+
+}
+
+})
+
+opRes.innerText="Resultado: ("+resultado.join(",")+")"
+
+if(resultado.length===2){
+
+let data=[{
+x:[0,resultado[0]],
+y:[0,resultado[1]],
+mode:"lines+markers"
+}]
+
+Plotly.newPlot("graficaOperacion",data,layout2D())
+
+}
+
+else if(resultado.length===3){
+
+let data=[{
+type:"scatter3d",
+mode:"lines+markers",
+x:[0,resultado[0]],
+y:[0,resultado[1]],
+z:[0,resultado[2]]
+}]
+
+Plotly.newPlot("graficaOperacion",data,{
+scene:{
+xaxis:{range:[-10,10]},
+yaxis:{range:[-10,10]},
+zaxis:{range:[-10,10]}
+}
+})
+
+}
+
+}
+
+/* dimension */
+
+function dimension(){
+
+let v=document.getElementById("vectorRn").value.split(",").map(Number)
+
+let dim=v.length
+
+dimRes.innerText="Dimensión del vector: "+dim
+
+if(dim===2){
+
+let data=[{
+x:[0,v[0]],
+y:[0,v[1]],
+mode:"lines+markers"
+}]
+
+Plotly.newPlot("graficaRn",data,layout2D())
+
+}
+
+else if(dim===3){
+
+let data=[{
+type:"scatter3d",
+mode:"lines+markers",
+x:[0,v[0]],
+y:[0,v[1]],
+z:[0,v[2]]
+}]
+
+Plotly.newPlot("graficaRn",data,{
+scene:{
+xaxis:{range:[-10,10]},
+yaxis:{range:[-10,10]},
+zaxis:{range:[-10,10]}
+}
+})
+
+}
+
+else{
+
+graficaRn.innerHTML="<p>No se puede graficar dimensiones mayores a 3.</p>"
+
+}
+
+}
+
+/* base */
+
+function base(){
+
+let v=document.getElementById("baseInput").value.split(";")
+
+baseRes.innerText="Cantidad de vectores: "+v.length
+
+}
+
+</script>
+
+</body>
+</html>
